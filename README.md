@@ -7,6 +7,8 @@
 
 A cross-platform C++20 template with CMake, Conan 2, OpenCV and Catch2. It builds and tests reproducibly in Docker on Linux and on Windows, so the host needs no local toolchain. Conan resolves the same dependencies on both platforms and caches them for fast reruns.
 
+[ConanPlayground](https://github.com/BenBotsch/ConanPlayground) shows how to build and upload own Conan packages. More of my projects are on [my portfolio](https://portfolio.bennybotsch.workers.dev/en/).
+
 ## Requirements
 
 You need Git and Docker Desktop. On a Windows host, Docker Desktop needs WSL 2 and must switch between Linux and Windows containers, because it cannot run both at the same time.
