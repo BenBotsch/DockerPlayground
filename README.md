@@ -23,9 +23,8 @@
 </div>
 
 A C++20 template with CMake, Conan 2, OpenCV and Catch2. It builds and tests in Docker, so the host
-needs no local toolchain. There is one image for Linux and one for Windows. On Linux,
-Conan keeps the dependencies in a volume for fast reruns. The Windows build currently fails, see
-[Limits](#limits).
+needs no local toolchain. There is one image for Linux and one for Windows, and
+Conan keeps the dependencies in a volume for fast reruns.
 
 [ConanPlayground](https://github.com/BenBotsch/ConanPlayground) shows how to build and upload own
 Conan packages.
@@ -119,23 +118,22 @@ docker compose -f docker-compose.windows.yml run --rm test
 ## Results
 
 CI builds the image and runs the `test` service. In the
-[run of 24 December 2026](https://github.com/BenBotsch/DockerPlayground/actions/runs/51678288244)
-GCC 13.3.0 built the project in the Linux container and both tests passed.
+[run of 30 December 2026](https://github.com/BenBotsch/DockerPlayground/actions/runs/52744990557)
+GCC built the project in the Linux container and MSVC in the Windows container, and both tests
+passed in each.
 
 | Test | What it checks |
 |---|---|
 | `checkerboard has expected number of white pixels` | The generated image has the right share of white |
 | `checkerboard bigger blocks still sane` | The same with larger blocks |
 
-The first run takes long, because Conan compiles OpenCV. The Linux job took about 25 minutes in total.
+The first run takes long, because Conan compiles OpenCV. In CI the Linux job took about
+26 minutes in total and the Windows job about 32.
 
 ## Limits
 
-- The Windows image builds, but the project does not build in it at the moment. Conan stops, because
-  `openexr/3.5.5` needs C++17 and the detected profile uses C++14. `scripts/ci-windows.cmd` does not
-  pass this error on, so the Windows job in CI is green anyway.
-- The Windows compose file mounts the Conan volume in the folder of `ContainerUser`, but the container
-  runs as `ContainerAdministrator`. Conan packages are therefore not kept between runs there.
+- CI starts every run without a cache, so reusing the Conan volume between runs is not tested on
+  Windows.
 - The compiler comes from the packages of Ubuntu 24.04, its patch version is not pinned.
 
 ## Project layout
