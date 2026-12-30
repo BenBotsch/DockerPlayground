@@ -18,7 +18,7 @@ services:
       - build
     volumes:
       - .:C:\workspace
-      - conan-windows:C:\Users\ContainerUser\.conan2
+      - conan-windows:C:\Users\ContainerAdministrator\.conan2
       - build-windows:C:\workspace\build
     working_dir: C:\workspace
     command: ["cmd", "/C", "scripts\\ci-windows.cmd"]
@@ -32,7 +32,7 @@ services:
       - build
     volumes:
       - .:C:\workspace
-      - conan-windows:C:\Users\ContainerUser\.conan2
+      - conan-windows:C:\Users\ContainerAdministrator\.conan2
       - build-windows:C:\workspace\build
     working_dir: C:\workspace
     tty: true
