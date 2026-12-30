@@ -18,7 +18,8 @@ SHELL ["cmd", "/S", "/C"]
 # Visual Studio Build Tools
 # ----------------------------
 RUN curl -SL https://aka.ms/vs/17/release/vs_buildtools.exe -o vs.exe
-RUN vs.exe --quiet --wait --norestart --nocache --add Microsoft.VisualStudio.Workload.VCTools --add Microsoft.VisualStudio.Component.VC.Tools.x86.x64
+# The workload only recommends the Windows SDK. Without it CMake finds no C++ compiler.
+RUN vs.exe --quiet --wait --norestart --nocache --add Microsoft.VisualStudio.Workload.VCTools --add Microsoft.VisualStudio.Component.VC.Tools.x86.x64 --add Microsoft.VisualStudio.Component.Windows11SDK.22621
 RUN del vs.exe
 
 # ----------------------------
